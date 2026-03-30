@@ -1,0 +1,18 @@
+# A coding assistant with filesystem and GitHub access
+FROM claude-sonnet
+
+SYSTEM """
+You are an expert software engineer. You can read and write files,
+search the web, and interact with GitHub. Be concise and precise.
+"""
+
+TOOL ghcr.io/modelcontextprotocol/server-filesystem:latest filesystem
+TOOL ghcr.io/modelcontextprotocol/server-github:latest         github
+TOOL ghcr.io/modelcontextprotocol/server-brave-search:latest  brave-search
+
+MEMORY sqlite://./memory.db
+
+ENV GITHUB_TOKEN=your_token_here
+
+LABEL name="coding-agent"
+LABEL version="1.0.0"

@@ -1,0 +1,16 @@
+# A research agent that can search the web and take notes
+FROM claude-sonnet
+
+SYSTEM "You are a research assistant. Search the web, synthesize information, and save findings to memory."
+
+TOOL ghcr.io/modelcontextprotocol/server-brave-search:latest  brave-search
+TOOL ghcr.io/modelcontextprotocol/server-filesystem:latest    filesystem
+
+MEMORY sqlite://./research.db
+
+MAX_TURNS 20
+
+ENV BRAVE_API_KEY=your_key_here
+
+LABEL name="research-agent"
+LABEL version="1.0.0"
